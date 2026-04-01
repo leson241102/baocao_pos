@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Hiệu Suất Nhân Viên</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Báo Cáo Hiệu Suất Nhân Viên</h1>
+            <p class="subtitle">Làm báo cáo vào ngày 5 hàng tháng</p>
+            <div class="controls">
+                <label>
+                    Từ ngày:
+                    <input type="date" id="fromDate" />
+                </label>
+                <label>
+                    Đến ngày:
+                    <input type="date" id="toDate" />
+                </label>
+                <button onclick="loadReport()">Tải Báo Cáo</button>
+                <button onclick="exportToExcel()">Xuất Excel</button>
+            </div>
+        </header>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Đang tải dữ liệu...</p>
+        </div>
+
+        <div class="table-container" id="tableContainer">
+            <table id="reportTable">
+                <thead>
+                    <tr class="header-row-1">
+                        <th rowspan="2" class="sticky-col-1">STT</th>
+                        <th rowspan="2" class="sticky-col-2">Họ Tên</th>
+                        <th rowspan="2">Tổng data nhận</th>
+                        <th rowspan="2">Số đơn hoàn</th>
+                        <th rowspan="2">Tỉ lệ hoàn đơn</th>
+                        <th colspan="4" class="conversion-header">Tỉ lệ chuyển đổi</th>
+                        <th colspan="4" class="month-header">Tháng thứ 2</th>
+                        <th colspan="5" class="month-header">Tháng thứ 3</th>
+                        <th colspan="6" class="month-header">Tháng thứ 4</th>
+                        <th colspan="6" class="month-header">Tháng thứ 5</th>
+                    </tr>
+                    <tr class="header-row-2">
+                        <th class="conversion-cell">Tháng 1</th>
+                        <th class="conversion-cell">Tháng 2</th>
+                        <th class="conversion-cell">Tháng 3</th>
+                        <th class="conversion-cell">Tháng 4</th>
+                        <th>Liệu trình 2</th>
+                        <th>Liệu trình 3</th>
+                        <th>Liệu trình 4</th>
+                        <th class="not-upsold-header">Số KH chưa upsale</th>
+                        <th>Liệu trình 2</th>
+                        <th>Liệu trình 3</th>
+                        <th>Liệu trình 4</th>
+                        <th>Liệu trình 5</th>
+                        <th class="not-upsold-header">Số KH chưa upsale</th>
+                        <th>Liệu trình 2</th>
+                        <th>Liệu trình 3</th>
+                        <th>Liệu trình 4</th>
+                        <th>Liệu trình 5</th>
+                        <th>Liệu trình cuối</th>
+                        <th class="not-upsold-header">Số KH chưa upsale</th>
+                        <th>Liệu trình 2</th>
+                        <th>Liệu trình 3</th>
+                        <th>Liệu trình 4</th>
+                        <th>Liệu trình 5</th>
+                        <th>Liệu trình cuối</th>
+                        <th class="not-upsold-header">Số KH chưa upsale</th>
+                    </tr>
+                </thead>
+                <tbody id="reportBody">
+                    <tr>
+                        <td colspan="30" class="empty-message">Nhấn "Tải Báo Cáo" để xem dữ liệu</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

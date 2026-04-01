@@ -1,0 +1,37 @@
+﻿# Database Schema - MariaDB
+
+## Relationships Diagram
+
+### Orders Flow
+orders.id â†’ order_items.order_id
+orders.customer_id â†’ customers.id
+orders.creator_id â†’ pos_users.id
+
+### Products Flow  
+order_items.product_id â†’ products.id
+order_items.variation_id â†’ product_variations.id
+product_variations.product_id â†’ products.id
+
+### Combo Flow
+combo.product_id â†’ products.id
+combo.variation_id â†’ product_variations.id
+combo1_2.product_id â†’ products.id
+combo1_2.variation_id â†’ product_variations.id
+
+### Substitution Flow
+product_substitutions.product_id â†’ products.id
+product_substitutions.variation_id â†’ product_variations.id
+
+## Main Tables
+
+1. orders (id, customer_id, creator_id, lt_type, shipping_full_name, shipping_phone_number, tick)
+2. order_items (id, order_id, product_id, variation_id, variation_name, quantity)
+3. products (id, name, is_composite)
+4. product_variations (id, product_id, name, is_composite)
+5. customers (id, name, lt_real)
+6. customer_phone_numbers (id, customer_id, phone_number)
+7. pos_users (id, name)
+8. combo (id, combo_name, product_id, variation_id, combo_type)
+9. combo1_2 (id, combo_name, product_id, variation_id)
+10. product_substitutions (id, group_id, group_name, product_id, variation_id, quantity)
+11. audit_logs (id, action, ip_address, user_agent, created_at)

@@ -1,0 +1,16 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug",
+      "Microsoft": "Information",
+      "Microsoft.EntityFrameworkCore": "Information"
+    }
+  },
+  "Pancake": {
+    "AccessToken": "YOUR_DEV_TOKEN_HERE"
+  },
+  "Database": {
+    "ConnectionString": "Host=localhost;Port=5432;Database=pancake_sync_dev;Username=postgres;Password=dev_password"
+  }
+}
+
